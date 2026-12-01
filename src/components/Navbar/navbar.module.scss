@@ -1,0 +1,10 @@
+.navbar{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: pink;
+
+    li {
+        cursor: pointer;
+    }
+}
