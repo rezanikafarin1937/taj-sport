@@ -1,1 +1,1 @@
-.navbar{display:flex;justify-content:center;align-items:center;background-color:pink}.navbar li{cursor:pointer}
+.navbar{display:flex;justify-content:flex-start;align-items:center}@media (max-width: 768px){.navbar{display:none}}.navbar li{cursor:pointer;margin-left:1rem;font-size:1rem;font-weight:600;transition:all 0.2s;border-bottom:2px solid transparent;color:rgba(255,255,255,0.8)}.navbar li:hover{border-bottom:2px solid var(--button-primary-hover)}.navbar__active{color:var(--secondary-color);border-bottom:2px solid var(--secondary-color) !important}

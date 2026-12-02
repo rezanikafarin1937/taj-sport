@@ -1,10 +1,29 @@
-.navbar{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: pink;
+.navbar {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
 
-    li {
-        cursor: pointer;
+  @media (max-width: 768px) {
+    display: none;
+  }
+
+  li {
+    cursor: pointer;
+    margin-left: 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    color: rgba(255, 255, 255, 0.8);
+
+    &:hover {
+    //   color: var(--button-primary-hover);
+      border-bottom: 2px solid var(--button-primary-hover);
     }
+  }
+
+  &__active {
+    color: var(--secondary-color);
+    border-bottom: 2px solid var(--secondary-color) !important;
+  }
 }

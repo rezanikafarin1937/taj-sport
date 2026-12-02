@@ -1,40 +1,103 @@
 
 // ===================================
-// Taj Sport - Brand Colors
+// Taj Sport - Brand Color Palette
 // ===================================
 
-// Primary Colors
-$primary-color: #10243E; // سرمه‌ای اصلی
-$secondary-color: #D92332; // قرمز ورزشی
+:root {
+  // Brand Colors
+  --color-primary: #10243E;
+  --color-secondary: #E34B43;
 
-// Background Colors
-$white: #FFFFFF;
-$background-color: #F2F4F7;
-$surface-color: #FFFFFF;
+  // Background Colors
+  --color-white: #FFFFFF;
+  --color-background: #F2F4F7;
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F8FAFC;
 
-// Text Colors
-$text-color: #263445;
-$text-secondary: #64748B;
-$text-light: #94A3B8;
+  // Text Colors
+  --color-text-primary: #263445;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-text-white: #FFFFFF;
 
-// Border Colors
-$border-color: #E2E8F0;
+  // Border Colors
+  --color-border: #E2E8F0;
+  --color-border-light: #F1F5F9;
 
-// Button Colors
-$button-primary: $secondary-color;
-$button-primary-hover: #B91F2B;
+  // Button Colors
+  --color-button-primary: var(--color-secondary);
+  --color-button-primary-hover: #C83D37;
 
-$button-secondary: $primary-color;
-$button-secondary-hover: #1B3658;
+  --color-button-secondary: var(--color-primary);
+  --color-button-secondary-hover: #1B3658;
 
-// Status Colors
-$success-color: #16A34A;
-$warning-color: #F59E0B;
-$error-color: #DC2626;
+  // Brand Hover Colors
+  --color-primary-hover: #1B3658;
+  --color-secondary-hover: #C83D37;
 
-// ===================================
-// Taj Sport - Common Colors
-// ===================================
+  // Status Colors
+  --color-success: #16A34A;
+  --color-warning: #F59E0B;
+  --color-error: #DC2626;
 
-$overlay-color: rgba(16, 36, 62, 0.65);
-$shadow-color: rgba(16, 36, 62, 0.12);
+  // Common Colors
+  --color-overlay: rgba(16, 36, 62, 0.65);
+  --color-shadow: rgba(16, 36, 62, 0.12);
+
+  // Radius
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 999px;
+}
+
+
+
+
+
+
+
+
+
+// // ===================================
+// // Taj Sport - Brand Colors
+// // ===================================
+
+// :root {
+//   // Primary Colors
+//   --primary-color: #10243e; // سرمه‌ای اصلی
+//   --secondary-color: #d92332; // قرمز ورزشی
+
+//   // Background Colors
+//   --white: #ffffff;
+//   --background-color: #f2f4f7;
+//   --surface-color: #ffffff;
+
+//   // Text Colors
+//   --text-color: #263445;
+//   --text-secondary: #64748b;
+//   --text-light: #94a3b8;
+
+//   // Border Colors
+//   --border-color: #e2e8f0;
+
+//   --bg-input: #666666;
+//   --border-radius: 1rem;
+//   --border-radius-small: .5rem;
+
+//   // Button Colors
+//   --button-primary: var(--secondary-color);
+//   --button-primary-hover: #b91f2b;
+
+//   --button-secondary: var(--primary-color);
+//   --button-secondary-hover: #1b3658;
+
+//   // Status Colors
+//   --success-color: #16a34a;
+//   --warning-color: #f59e0b;
+//   --error-color: #dc2626;
+
+//   // Common Colors
+//   --overlay-color: rgba(16, 36, 62, 0.65);
+//   --shadow-color: rgba(16, 36, 62, 0.12);
+// }

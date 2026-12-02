@@ -1,7 +1,8 @@
 export const routes = [
   {href: "/",  title: "خانه", key: "home"},
-  {href: "/store",  title: "محصولات", key: "store"},
+  {href: "/products",  title: "محصولات", key: "products"},
   {href: "/about",  title: "درباره ما", key: "about",},
-  {href: "/blog",  title: "وبلاگ", key: "blog",},
+  {href: "/gallery" , title: "گالری تصاویر", key : "gallery"},
+  {href: "/blog",  title: "مقالات", key: "blog",},
   {href: "/contact",  title: "تماس با ما",key: "contact"},
 ];

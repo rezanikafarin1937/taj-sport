@@ -1,3 +1,4 @@
+import Header from "@/components/Header/Header";
 
 import type { Metadata } from "next";
 
@@ -30,8 +31,7 @@ export const metadata: Metadata = {
 
   openGraph: {
     title: "تاج اسپرت | تولیدکننده تجهیزات ورزشی",
-    description:
-      "تولید تخصصی میز فوتبال‌دستی و میز پینگ‌پنگ",
+    description: "تولید تخصصی میز فوتبال‌دستی و میز پینگ‌پنگ",
     locale: "fa_IR",
     type: "website",
   },
@@ -44,7 +44,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body>{children}</body>
+      <body>
+        <Header />
+        <div className="wrapper">
+          {children}
+        </div>
+      </body>
     </html>
   );
 }

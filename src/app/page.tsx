@@ -1,12 +1,11 @@
-import Navbar from "@/components/Navbar/Navbar";
-
 import styles from "./page.module.scss";
+import Header from '@/components/Header/Header';
 
 export default function Home() {
   return (
-      <main className="wrapper">
-        <Navbar/>
+      <main>
         <h1>تاج اسپرت</h1>
       </main>
+      
   );
 }
