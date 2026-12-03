@@ -1,0 +1,201 @@
+
+.whyTajSport {
+  width: 100%;
+  padding: 85px 2rem;
+  background-color: var(--color-white);
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+// Section Heading
+
+.sectionHeader {
+  max-width: 650px;
+  margin: 0 auto 50px;
+  text-align: center;
+
+  .eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--color-secondary);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 34px;
+    font-weight: 800;
+
+    span {
+      color: var(--color-secondary);
+    }
+  }
+
+  p {
+    margin: 15px 0 0;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 2.2;
+  }
+}
+
+// Feature List
+
+.featureList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+}
+
+// Feature Card
+
+.featureCard {
+  flex: 1 1 calc(25% - 17px);
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  padding: 30px 25px;
+
+  background-color: var(--color-surface-alt);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-lg);
+
+  transition: 0.3s ease;
+
+  &:hover {
+    transform: translateY(-6px);
+    border-color: var(--color-secondary);
+    box-shadow: 0 12px 30px var(--color-shadow);
+  }
+
+  &:hover .featureIcon {
+    color: var(--color-white);
+    background-color: var(--color-secondary);
+  }
+}
+
+// Feature Icon
+
+.featureIcon {
+  width: 58px;
+  height: 58px;
+  margin-bottom: 22px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: var(--color-secondary);
+  background-color: rgba(227, 75, 67, 0.09);
+  border-radius: var(--radius-md);
+
+  transition: 0.3s ease;
+}
+
+// Feature Content
+
+.featureNumber {
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.featureCard {
+  h3 {
+    margin: 10px 0 8px;
+    color: var(--color-primary);
+    font-size: 18px;
+    font-weight: 800;
+  }
+
+  p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 2.2;
+  }
+}
+
+// Tablet
+
+@media (max-width: 1000px) {
+  .whyTajSport {
+    padding: 70px 1.5rem;
+  }
+
+  .featureCard {
+    flex: 1 1 calc(50% - 11px);
+    padding: 25px 22px;
+  }
+}
+
+// Mobile
+
+@media (max-width: 768px) {
+  .whyTajSport {
+    padding: 60px 1rem;
+  }
+
+  .sectionHeader {
+    margin-bottom: 30px;
+
+    h2 {
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .featureList {
+    gap: 15px;
+  }
+
+  .featureCard {
+    flex: 1 1 calc(50% - 8px);
+    padding: 22px 17px;
+
+    h3 {
+      font-size: 16px;
+    }
+
+    p {
+      font-size: 12px;
+      line-height: 2;
+    }
+  }
+
+  .featureIcon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 17px;
+  }
+}
+
+// Small Mobile
+
+@media (max-width: 480px) {
+  .whyTajSport {
+    padding: 50px 0.8rem;
+  }
+
+  .featureList {
+    flex-direction: column;
+  }
+
+  .featureCard {
+    flex: 1 1 100%;
+    width: 100%;
+    padding: 22px;
+  }
+}

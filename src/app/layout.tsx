@@ -1,4 +1,5 @@
 import Header from "@/components/Header/Header";
+import Footer from "@/components/Footer/Footer";
 
 import type { Metadata } from "next";
 
@@ -46,9 +47,8 @@ export default function RootLayout({
     <html lang="fa" dir="rtl">
       <body>
         <Header />
-        <div className="wrapper">
-          {children}
-        </div>
+        {children}
+        <Footer />
       </body>
     </html>
   );
