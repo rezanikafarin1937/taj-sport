@@ -1,0 +1,59 @@
+
+[
+  {
+    "id": 1,
+    "title": "میز فوتبال‌دستی حرفه‌ای",
+    "category": "فوتبال‌دستی",
+    "image": "/images/gallery/foosball.jfif",
+    "alt": "تصویر میز حرفه‌ای فوتبال‌دستی تاج اسپرت"
+  },
+  {
+    "id": 2,
+    "title": "میز تنیس روی میز",
+    "category": "تنیس روی میز",
+    "image": "/images/gallery/table-tennis.jfif",
+    "alt": "تصویر میز تنیس روی میز تاج اسپرت"
+  },
+  {
+    "id": 3,
+    "title": "محصولات ورزشی تاج اسپرت",
+    "category": "محصولات",
+    "image": "/images/gallery/products.jfif",
+    "alt": "مجموعه محصولات و تجهیزات ورزشی تاج اسپرت"
+  },
+  {
+    "id": 4,
+    "title": "محیط کارگاه تولید",
+    "category": "فرآیند تولید",
+    "image": "/images/gallery/production.jfif",
+    "alt": "نمایی از محیط کارگاه تولید تجهیزات ورزشی تاج اسپرت"
+  },
+  {
+    "id": 5,
+    "title": "جزئیات فوتبال‌دستی",
+    "category": "فوتبال‌دستی",
+    "image": "/images/gallery/foosball-2.jfif",
+    "alt": "نمای نزدیک از جزئیات میز فوتبال‌دستی تاج اسپرت"
+  },
+  {
+    "id": 6,
+    "title": "جزئیات میز تنیس",
+    "category": "تنیس روی میز",
+    "image": "/images/gallery/table-tennis-2.jfif",
+    "alt": "نمای نزدیک از میز تنیس روی میز تاج اسپرت"
+  },
+  {
+    "id": 7,
+    "title": "فرآیند ساخت تجهیزات",
+    "category": "فرآیند تولید",
+    "image": "/images/gallery/production-2.png",
+    "alt": "تصویری از مراحل ساخت تجهیزات ورزشی در کارگاه"
+  },
+  {
+    "id": 8,
+    "title": "مجموعه تجهیزات تاج اسپرت",
+    "category": "محصولات",
+    "image": "/images/gallery/products-2.png",
+    "alt": "مجموعه میزهای ورزشی تولید تاج اسپرت"
+  }
+]

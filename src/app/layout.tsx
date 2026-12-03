@@ -49,6 +49,7 @@ export default function RootLayout({
         <Header />
         {children}
         <Footer />
+        <div className="space-for-mobile-state"></div>
       </body>
     </html>
   );

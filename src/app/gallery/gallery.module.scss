@@ -1,0 +1,264 @@
+
+.galleryPage {
+  width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 25px 2rem 75px;
+  background-color: var(--color-background);
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+
+  a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--color-secondary);
+    }
+  }
+}
+
+.heroContent {
+  max-width: 750px;
+  margin: 65px auto 0;
+  text-align: center;
+
+  h1 {
+    margin: 15px 0;
+    color: var(--color-primary);
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.7;
+
+    span {
+      color: var(--color-secondary);
+    }
+  }
+
+  p {
+    margin: 0 auto;
+    color: var(--color-text-secondary);
+    font-size: 14px;
+    line-height: 2.4;
+  }
+}
+
+.eyebrow,
+.sectionEyebrow {
+  color: var(--color-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.gallerySection {
+  padding: 75px 2rem 90px;
+  background-color: var(--color-white);
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 35px;
+
+  h2 {
+    margin: 8px 0 0;
+    color: var(--color-primary);
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.8;
+  }
+
+  p {
+    max-width: 420px;
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    line-height: 2.2;
+  }
+}
+
+.galleryList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+
+  > * {
+    flex: 1 1 calc(25% - 15px);
+    max-width: calc(25% - 15px);
+  }
+}
+
+.contactSection {
+  padding: 55px 2rem;
+  background-color: var(--color-primary);
+
+  .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+  }
+}
+
+.contactContent {
+  max-width: 700px;
+
+  > span {
+    color: var(--color-secondary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    margin: 10px 0;
+    color: var(--color-white);
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.9;
+  }
+
+  p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+    line-height: 2.2;
+  }
+}
+
+.contactButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px;
+  color: var(--color-white);
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background-color: var(--color-button-primary-hover);
+  }
+}
+
+@media (max-width: 1100px) {
+  .galleryList {
+    > * {
+      flex-basis: calc(33.333% - 14px);
+      max-width: calc(33.333% - 14px);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 22px 1.2rem 55px;
+  }
+
+  .heroContent {
+    margin-top: 50px;
+
+    h1 {
+      font-size: 30px;
+    }
+
+    p {
+      font-size: 13px;
+    }
+  }
+
+  .gallerySection {
+    padding: 55px 1.2rem 65px;
+  }
+
+  .sectionHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 25px;
+
+    h2 {
+      font-size: 22px;
+    }
+  }
+
+  .galleryList {
+    gap: 15px;
+
+    > * {
+      flex-basis: calc(50% - 8px);
+      max-width: calc(50% - 8px);
+    }
+  }
+
+  .contactSection {
+    padding: 40px 1.2rem;
+
+    .container {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 20px;
+    }
+  }
+
+  .contactContent {
+    h2 {
+      font-size: 20px;
+    }
+  }
+}
+
+@media (max-width: 380px) {
+  .hero {
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+
+  .gallerySection {
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+
+  .galleryList {
+    gap: 10px;
+
+    > * {
+      flex-basis: calc(50% - 5px);
+      max-width: calc(50% - 5px);
+    }
+  }
+
+  .contactSection {
+    padding-right: 0.8rem;
+    padding-left: 0.8rem;
+  }
+
+  .heroContent {
+    h1 {
+      font-size: 24px;
+    }
+  }
+}

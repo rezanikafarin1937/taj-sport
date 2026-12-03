@@ -59,3 +59,12 @@ ul {
   margin: 0 auto;
   width: calc(100% - 4rem);
 }
+
+.space-for-mobile-state{
+  display: none;
+  margin-bottom: 4rem;
+
+  @media (max-width : 768px) {
+    display: block;
+  }
+}
