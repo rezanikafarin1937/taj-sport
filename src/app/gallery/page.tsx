@@ -2,26 +2,46 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+
 import GalleryCard from "@/components/GalleryCard/GalleryCard";
-import gallery from "../../../public/database/gallery.json";
+import { getProducts } from "@/lib/products";
+
 import styles from "./gallery.module.scss";
+
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "گالری تصاویر تاج اسپرت | محصولات و تجهیزات ورزشی",
   description:
-    "در گالری تصاویر تاج اسپرت، نمونه محصولات فوتبال‌دستی، میزهای تنیس روی میز و تصاویر مرتبط با تولید تجهیزات ورزشی را مشاهده کنید.",
+    "در گالری تصاویر تاج اسپرت، تصاویر تمام محصولات فوتبال‌دستی، میزهای تنیس روی میز و تجهیزات ورزشی را مشاهده کنید.",
   alternates: {
     canonical: "/gallery",
   },
   openGraph: {
     title: "گالری تصاویر تاج اسپرت",
     description:
-      "تصاویر محصولات، تجهیزات ورزشی و فرآیند تولید تاج اسپرت.",
+      "تصاویر محصولات و تجهیزات ورزشی تاج اسپرت.",
     type: "website",
   },
 };
 
-const GalleryPage = () => {
+const GalleryPage = async () => {
+  const products = await getProducts();
+
+  const gallery = products.flatMap((product) =>
+    (product.images || [])
+      .filter((image) => image.src)
+      .map((image) => ({
+        id: image.id,
+        slug: product.slug,
+        title: product.name,
+        category:
+          product.categories?.[0]?.name || "تجهیزات ورزشی",
+        image: image.src,
+        alt: image.alt || product.name,
+      })),
+  );
+
   return (
     <main className={styles.galleryPage}>
       <section className={styles.hero} aria-labelledby="gallery-title">
@@ -42,19 +62,23 @@ const GalleryPage = () => {
             <p>
               در این بخش می‌توانید تصاویر محصولات، میزهای
               فوتبال‌دستی، تنیس روی میز و تجهیزات ورزشی تاج اسپرت
-              را مشاهده کنید و با بخشی از محصولات و فعالیت‌های
-              مجموعه آشنا شوید.
+              را مشاهده کنید و با بخشی از محصولات مجموعه آشنا شوید.
             </p>
           </div>
         </div>
       </section>
 
-      <section className={styles.gallerySection} aria-labelledby="gallery-list-title">
+      <section
+        className={styles.gallerySection}
+        aria-labelledby="gallery-list-title"
+      >
         <div className={styles.container}>
           <div className={styles.sectionHeading}>
             <div>
               <span className={styles.sectionEyebrow}>OUR GALLERY</span>
-              <h2 id="gallery-list-title">نگاهی به محصولات و فعالیت‌های ما</h2>
+              <h2 id="gallery-list-title">
+                نگاهی به محصولات و فعالیت‌های ما
+              </h2>
             </div>
 
             <p>
@@ -64,14 +88,17 @@ const GalleryPage = () => {
           </div>
 
           <div className={styles.galleryList}>
-            {gallery.map((item) => (
-              <GalleryCard key={item.id} item={item} />
+            {gallery.map((item,index) => (
+              <GalleryCard key={index} item={item} />
             ))}
           </div>
         </div>
       </section>
 
-      <section className={styles.contactSection} aria-labelledby="contact-title">
+      <section
+        className={styles.contactSection}
+        aria-labelledby="contact-title"
+      >
         <div className={styles.container}>
           <div className={styles.contactContent}>
             <span>TAJ SPORT</span>
