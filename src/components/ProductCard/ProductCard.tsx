@@ -1,73 +1,98 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Check } from "lucide-react";
 import styles from "./productCard.module.scss";
-
-type Product = {
-  id: number;
-  slug: string;
-  name: string;
-  englishName: string;
-  categoryTitle: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  features: string[];
-};
+import type { Product } from "@/lib/products";
 
 type ProductCardProps = {
   product: Product;
 };
 
+const formatPrice = (price: string, minorUnit: number) => {
+  const amount = Number(price);
+
+  if (!Number.isFinite(amount)) return "";
+
+  return new Intl.NumberFormat("fa-IR").format(
+    amount / Math.pow(10, minorUnit),
+  );
+};
+
 const ProductCard = ({ product }: ProductCardProps) => {
+  const image = product.images?.[0];
+  const category = product.categories?.[0]?.name || "تجهیزات ورزشی";
+
+  const prices = product.prices;
+  const hasSale =
+    product.on_sale &&
+    prices?.sale_price &&
+    prices.sale_price !== prices.regular_price;
+
+  const regularPrice = prices
+    ? formatPrice(prices.regular_price, prices.currency_minor_unit)
+    : "";
+
+  const currentPrice = prices
+    ? formatPrice(prices.price, prices.currency_minor_unit)
+    : "";
+
+  const currency = prices?.currency_suffix || prices?.currency_symbol || "";
+
   return (
     <article className={styles.card}>
-      <div className={styles.imageWrapper}>
-        <Image
-          src={product.image}
-          alt={product.imageAlt}
-          fill
-          sizes="(max-width: 600px) 100vw, (max-width: 992px) 50vw, 33vw"
-          className={styles.image}
-        />
+      <Link href={`/products/${product.slug}`} className={styles.button}>
+       
+        <div className={styles.imageWrapper}>
+          {image?.src && (
+            <Image
+              src={image.src}
+              alt={image.alt || product.name}
+              fill
+              sizes="(max-width: 576px) 100vw, (max-width: 992px) 50vw, 33vw"
+              className={styles.image}
+            />
+          )}
 
-        <span className={styles.category}>
-          {product.categoryTitle}
-        </span>
-      </div>
+          <span className={styles.category}>{category}</span>
 
-      <div className={styles.content}>
-        <span className={styles.englishName}>
-          {product.englishName}
-        </span>
+          {hasSale && <span className={styles.discount}>تخفیف ویژه</span>}
+        </div>
+        <div className={styles.content}>
+          <span className={styles.englishName}>TAJ SPORT</span>
 
-        <h2 className={styles.title}>
-          {product.name}
-        </h2>
+          <h2 className={styles.title}>{product.name}</h2>
 
-        <p className={styles.description}>
-          {product.description}
-        </p>
+          <div className={styles.productInfo}>
+            {product.sku && (
+              <span>
+                <Check size={14} />
+                کد محصول: {product.sku}
+              </span>
+            )}
 
-        <ul className={styles.features}>
-          {product.features.map((feature) => (
-            <li key={feature}>
-              <Check size={16} aria-hidden="true" />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
+            {product.type && (
+              <span>
+                <Check size={14} />
+                {product.type === "variable" ? "چندمدلی" : "تک‌مدل"}
+              </span>
+            )}
+          </div>
 
-        <Link
-          href={`/contact?product=${encodeURIComponent(product.name)}`}
-          className={styles.link}
-          aria-label={`دریافت اطلاعات و مشاوره درباره ${product.name}`}
-        >
-          دریافت اطلاعات محصول
-          <ArrowLeft size={17} aria-hidden="true" />
-        </Link>
-      </div>
+          {prices && (
+            <div className={styles.priceWrapper}>
+              {hasSale && (
+                <span className={styles.regularPrice}>
+                  {regularPrice} {currency}
+                </span>
+              )}
+
+              <strong className={styles.price}>
+                {currentPrice} {currency}
+              </strong>
+            </div>
+          )}
+        </div>
+      </Link>
     </article>
   );
 };

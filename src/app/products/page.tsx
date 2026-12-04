@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ProductCard from "@/components/ProductCard/ProductCard";
-import products from "../../../public/database/products.json";
+import { getProducts } from "@/lib/products";
 import styles from "./products.module.scss";
 
 export const metadata: Metadata = {
@@ -21,7 +21,17 @@ export const metadata: Metadata = {
   },
 };
 
-const ProductsPage = () => {
+const ProductsPage = async () => {
+  let products = [];
+  let hasError = false;
+
+  try {
+    products = await getProducts();
+  } catch (error) {
+    console.error("Products Page Error:", error);
+    hasError = true;
+  }
+
   return (
     <main className={styles.productsPage}>
       <section className={styles.hero} aria-labelledby="products-title">
@@ -67,11 +77,25 @@ const ProductsPage = () => {
             </p>
           </div>
 
-          <div className={styles.productList}>
-            {products.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          {hasError ? (
+            <p role="alert">
+              دریافت اطلاعات محصولات با مشکل مواجه شد.
+              لطفاً کمی بعد دوباره تلاش کنید.
+            </p>
+          ) : products.length > 0 ? (
+            <div className={styles.productList}>
+              {products.map((product) => (
+                <ProductCard
+                  key={product.id}
+                  product={product}
+                />
+              ))}
+            </div>
+          ) : (
+            <p>
+              در حال حاضر محصولی برای نمایش وجود ندارد.
+            </p>
+          )}
         </div>
       </section>
 
@@ -79,9 +103,11 @@ const ProductsPage = () => {
         <div className={styles.container}>
           <div className={styles.contactContent}>
             <span>TAJ SPORT</span>
+
             <h2 id="contact-title">
               برای انتخاب محصول مناسب، با ما در ارتباط باشید
             </h2>
+
             <p>
               برای دریافت اطلاعات بیشتر درباره محصولات و شرایط
               همکاری، با تاج اسپرت تماس بگیرید.
