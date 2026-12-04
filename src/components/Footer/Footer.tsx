@@ -1,12 +1,5 @@
-
 import Link from "next/link";
-import {
-  ArrowUpLeft,
-  MapPin,
-  Phone,
-  Mail,
-  Instagram,
-} from "lucide-react";
+import { ArrowUpLeft, MapPin, Phone, Mail, Instagram } from "lucide-react";
 import styles from "./footer.module.scss";
 
 const quickLinks = [
@@ -30,15 +23,18 @@ const Footer = () => {
         <div className={styles.footerMain}>
           {/* Brand */}
           <div className={styles.brand}>
-            <Link href="/" className={styles.logo} aria-label="صفحه اصلی تاج اسپرت">
+            <Link
+              href="/"
+              className={styles.logo}
+              aria-label="صفحه اصلی تاج اسپرت"
+            >
               <span className={styles.logoText}>TAJ</span>
               <span className={styles.logoSubText}>SPORT</span>
             </Link>
 
             <p>
-              تاج اسپرت، تولیدکننده تجهیزات ورزشی با تمرکز بر
-              میزهای فوتبال‌دستی و تنیس روی میز؛ همراه شما
-              برای تجربه بهتر بازی و رقابت.
+              تاج اسپرت، تولیدکننده تجهیزات ورزشی با تمرکز بر میزهای فوتبال‌دستی
+              و تنیس روی میز؛ همراه شما برای تجربه بهتر بازی و رقابت.
             </p>
 
             <Link href="/about" className={styles.brandLink}>
@@ -70,6 +66,15 @@ const Footer = () => {
                   <Link href={link.href}>{link.title}</Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href="https://tajsportss.ir"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ورود به فروشگاه تاج اسپرت
+                </a>
+              </li>
             </ul>
           </nav>
 
@@ -80,7 +85,9 @@ const Footer = () => {
             <ul className={styles.contactList}>
               <li>
                 <MapPin size={18} aria-hidden="true" />
-                <span>برای اطلاع از نشانی و اطلاعات شرکت با ما تماس بگیرید.</span>
+                <span>
+                  برای اطلاع از نشانی و اطلاعات شرکت با ما تماس بگیرید.
+                </span>
               </li>
 
               <li>
@@ -104,8 +111,8 @@ const Footer = () => {
         {/* Copyright */}
         <div className={styles.footerBottom}>
           <p className={styles.copyright}>
-            © {new Date().getFullYear()} تمام حقوق این وب‌سایت
-            متعلق به تاج اسپرت است.
+            © {new Date().getFullYear()} تمام حقوق این وب‌سایت متعلق به تاج
+            اسپرت است.
           </p>
 
           <div className={styles.credit}>
