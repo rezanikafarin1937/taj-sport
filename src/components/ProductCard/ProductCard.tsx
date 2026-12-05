@@ -41,14 +41,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
   return (
     <article className={styles.card}>
       <Link href={`/products/${product.slug}`} className={styles.button}>
-       
         <div className={styles.imageWrapper}>
           {image?.src && (
-            <Image
+            <img
               src={image.src}
               alt={image.alt || product.name}
-              fill
-              sizes="(max-width: 576px) 100vw, (max-width: 992px) 50vw, 33vw"
+              loading="lazy"
+              decoding="async"
               className={styles.image}
             />
           )}

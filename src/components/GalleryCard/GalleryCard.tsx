@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./galleryCard.module.scss";
@@ -25,11 +24,11 @@ const GalleryCard = ({ item }: GalleryCardProps) => {
     >
       <figure className={styles.figure}>
         <div className={styles.imageWrapper}>
-          <Image
+          <img
             src={item.image}
             alt={item.alt}
-            fill
-            sizes="(max-width: 600px) 50vw, (max-width: 992px) 33vw, 25vw"
+            loading="lazy"
+            decoding="async"
             className={styles.image}
           />
 

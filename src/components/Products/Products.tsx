@@ -10,7 +10,7 @@ const products = [
     englishTitle: "FOOSBALL TABLE",
     description:
       "تولید انواع میزهای فوتبال‌دستی با طراحی استاندارد، ساختار مستحکم و کیفیت مناسب برای استفاده حرفه‌ای و تفریحی.",
-    image: "/images/products/foosball.jfif",
+    image: "/images/products/foosball.webp",
     alt: "میز حرفه‌ای فوتبال‌دستی تاج اسپرت",
   },
   {
@@ -19,7 +19,7 @@ const products = [
     englishTitle: "TABLE TENNIS",
     description:
       "طراحی و تولید میزهای تنیس روی میز با سطح بازی استاندارد و ساختار مقاوم برای باشگاه‌ها و محیط‌های ورزشی.",
-    image: "/images/products/table-tennis.jfif",
+    image: "/images/products/table-tennis.webp",
     alt: "میز حرفه‌ای تنیس روی میز تاج اسپرت",
   },
 ];

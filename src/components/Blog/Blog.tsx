@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
@@ -11,7 +10,7 @@ const articles = [
     description:
       "هنگام انتخاب میز فوتبال‌دستی، به چه نکاتی باید توجه کنیم؟ آشنایی با ویژگی‌های مهم یک میز مناسب برای استفاده خانگی و حرفه‌ای.",
     category: "فوتبال‌دستی",
-    image: "/images/blog/foosball-guide.jfif",
+    image: "/images/blog/foosball-guide.webp",
     alt: "راهنمای انتخاب میز فوتبال‌دستی مناسب",
     href: "/blog",
   },
@@ -21,7 +20,7 @@ const articles = [
     description:
       "با مهم‌ترین ویژگی‌های میز تنیس روی میز آشنا شوید و نکاتی درباره سطح بازی، ابعاد و ساختار میز بدانید.",
     category: "تنیس روی میز",
-    image: "/images/blog/table-tennis-guide.jfif",
+    image: "/images/blog/table-tennis-guide.webp",
     alt: "ویژگی‌های میز تنیس روی میز استاندارد",
     href: "/blog",
   },
@@ -31,7 +30,7 @@ const articles = [
     description:
       "نگاهی به مراحل طراحی، آماده‌سازی قطعات و ساخت تجهیزات ورزشی و نقش دقت در فرآیند تولید.",
     category: "فرآیند تولید",
-    image: "/images/blog/production-guide.jfif",
+    image: "/images/blog/production-guide.webp",
     alt: "مراحل تولید تجهیزات ورزشی در کارگاه",
     href: "/blog",
   },
@@ -39,24 +38,19 @@ const articles = [
 
 const Blog = () => {
   return (
-    <section
-      className={styles.blog}
-      aria-labelledby="blog-title"
-    >
+    <section className={styles.blog} aria-labelledby="blog-title">
       <div className={styles.container}>
         <div className={styles.sectionHeader}>
           <div className={styles.heading}>
-            <span className={styles.eyebrow}>
-              TAJ SPORT BLOG
-            </span>
+            <span className={styles.eyebrow}>TAJ SPORT BLOG</span>
 
             <h2 id="blog-title">
               آخرین مطالب <span>و مقالات</span>
             </h2>
 
             <p>
-              مطالب آموزشی و نکات کاربردی درباره فوتبال‌دستی،
-              تنیس روی میز و تجهیزات ورزشی.
+              مطالب آموزشی و نکات کاربردی درباره فوتبال‌دستی، تنیس روی میز و
+              تجهیزات ورزشی.
             </p>
           </div>
 
@@ -72,33 +66,26 @@ const Blog = () => {
 
         <div className={styles.articleList}>
           {articles.map((article) => (
-            <article
-              className={styles.articleCard}
-              key={article.id}
-            >
+            <article className={styles.articleCard} key={article.id}>
               <Link
                 href={article.href}
                 className={styles.articleImage}
                 aria-label={`مطالعه مقاله ${article.title}`}
               >
-                <Image
+                <img
                   src={article.image}
                   alt={article.alt}
-                  fill
-                  sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 33vw"
+                  loading="lazy"
+                  decoding="async"
                   className={styles.image}
                 />
               </Link>
 
               <div className={styles.articleContent}>
-                <span className={styles.category}>
-                  {article.category}
-                </span>
+                <span className={styles.category}>{article.category}</span>
 
                 <h3>
-                  <Link href={article.href}>
-                    {article.title}
-                  </Link>
+                  <Link href={article.href}>{article.title}</Link>
                 </h3>
 
                 <p>{article.description}</p>

@@ -1,0 +1,77 @@
+.slider {
+  width: 100%;
+  direction: rtl;
+}
+
+.slider :global(.swiper) {
+  width: 100%;
+  padding-bottom: 35px;
+}
+
+.slider :global(.swiper-slide) {
+  height: auto;
+}
+
+.slider :global(.swiper-button-next),
+.slider :global(.swiper-button-prev) {
+  top: 45%;
+  width: 24px;
+  height: 24px;
+  color: var(--color-primary);
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transition: all 0.2s ease;
+}
+
+.slider :global(.swiper-button-next)::after,
+.slider :global(.swiper-button-prev)::after {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.slider :global(.swiper-button-next):hover,
+.slider :global(.swiper-button-prev):hover {
+  color: var(--color-secondary);
+  background: transparent;
+}
+
+.slider :global(.swiper-button-next) {
+  right: 5px;
+}
+
+.slider :global(.swiper-button-prev) {
+  left: 5px;
+}
+
+.slider :global(.swiper-button-disabled) {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.slider :global(.swiper-pagination) {
+  bottom: 0;
+}
+
+.slider :global(.swiper-pagination-bullet) {
+  width: 7px;
+  height: 7px;
+  background-color: var(--color-text-muted);
+  opacity: 0.6;
+  transition: all 0.2s ease;
+}
+
+.slider :global(.swiper-pagination-bullet-active) {
+  width: 22px;
+  background-color: var(--color-secondary);
+  border-radius: var(--radius-full);
+  opacity: 1;
+}
+
+@media (max-width: 600px) {
+  .slider :global(.swiper-button-next),
+  .slider :global(.swiper-button-prev) {
+    display: none;
+  }
+}

@@ -158,7 +158,7 @@
       rgba(16, 36, 62, 0.45),
       transparent 55%
     ),
-    url("/images/hero/hero-banner.png");
+    url("/images/hero/hero-banner.webp");
 
   background-position: center;
   background-size: cover;
@@ -201,6 +201,10 @@
   color: var(--color-white);
   background-color: var(--color-secondary);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+
+  @media (max-width : 768px) {
+    display: none;
+  }
 
   span {
     font-size: 20px;

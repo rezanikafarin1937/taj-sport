@@ -21,24 +21,18 @@ type BlogCardProps = {
 
 const BlogCard = ({ article, featured = false }: BlogCardProps) => {
   return (
-    <article
-      className={`${styles.card} ${featured ? styles.featured : ""}`}
-    >
+    <article className={`${styles.card} ${featured ? styles.featured : ""}`}>
       <Link
         href={`/blog/${article.slug}`}
         className={styles.imageLink}
         aria-label={`مطالعه مقاله ${article.title}`}
       >
         <div className={styles.imageWrapper}>
-          <Image
+          <img
             src={article.image}
             alt={article.alt}
-            fill
-            sizes={
-              featured
-                ? "(max-width: 768px) 100vw, 50vw"
-                : "(max-width: 600px) 100vw, (max-width: 992px) 50vw, 33vw"
-            }
+            loading="lazy"
+            decoding="async"
             className={styles.image}
           />
           <span className={styles.category}>{article.category}</span>
@@ -52,14 +46,10 @@ const BlogCard = ({ article, featured = false }: BlogCardProps) => {
         </div>
 
         <h2 className={styles.title}>
-          <Link href={`/blog/${article.slug}`}>
-            {article.title}
-          </Link>
+          <Link href={`/blog/${article.slug}`}>{article.title}</Link>
         </h2>
 
-        <p className={styles.excerpt}>
-          {article.excerpt}
-        </p>
+        <p className={styles.excerpt}>{article.excerpt}</p>
 
         <Link
           href={`/blog/${article.slug}`}

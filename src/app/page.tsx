@@ -1,5 +1,6 @@
 import styles from "./page.module.scss";
 import Hero from "@/components/Hero/Hero";
+import BestSellingProducts from "@/components/BestSellingProducts/BestSellingProducts";
 import Products from "@/components/Products/Products";
 import WhyTajSport from "@/components/WhyTajSport/WhyTajSport";
 import AboutPreview from "@/components/AboutPreview/AboutPreview";
@@ -12,7 +13,8 @@ export default function Home() {
   return (
       <main>
         <Hero/>
-        <Products />
+        {/* <Products /> */}
+        <BestSellingProducts />
         <WhyTajSport />
         <AboutPreview/>
         <Gallery />

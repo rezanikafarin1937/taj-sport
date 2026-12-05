@@ -4,42 +4,42 @@
     "id": 1,
     "title": "میز فوتبال‌دستی حرفه‌ای",
     "category": "فوتبال‌دستی",
-    "image": "/images/gallery/foosball.jfif",
+    "image": "/images/gallery/foosball.webp",
     "alt": "تصویر میز حرفه‌ای فوتبال‌دستی تاج اسپرت"
   },
   {
     "id": 2,
     "title": "میز تنیس روی میز",
     "category": "تنیس روی میز",
-    "image": "/images/gallery/table-tennis.jfif",
+    "image": "/images/gallery/table-tennis.webp",
     "alt": "تصویر میز تنیس روی میز تاج اسپرت"
   },
   {
     "id": 3,
     "title": "محصولات ورزشی تاج اسپرت",
     "category": "محصولات",
-    "image": "/images/gallery/products.jfif",
+    "image": "/images/gallery/products.webp",
     "alt": "مجموعه محصولات و تجهیزات ورزشی تاج اسپرت"
   },
   {
     "id": 4,
     "title": "محیط کارگاه تولید",
     "category": "فرآیند تولید",
-    "image": "/images/gallery/production.jfif",
+    "image": "/images/gallery/production.webp",
     "alt": "نمایی از محیط کارگاه تولید تجهیزات ورزشی تاج اسپرت"
   },
   {
     "id": 5,
     "title": "جزئیات فوتبال‌دستی",
     "category": "فوتبال‌دستی",
-    "image": "/images/gallery/foosball-2.jfif",
+    "image": "/images/gallery/foosball-2.webp",
     "alt": "نمای نزدیک از جزئیات میز فوتبال‌دستی تاج اسپرت"
   },
   {
     "id": 6,
     "title": "جزئیات میز تنیس",
     "category": "تنیس روی میز",
-    "image": "/images/gallery/table-tennis-2.jfif",
+    "image": "/images/gallery/table-tennis-2.webp",
     "alt": "نمای نزدیک از میز تنیس روی میز تاج اسپرت"
   },
   {
