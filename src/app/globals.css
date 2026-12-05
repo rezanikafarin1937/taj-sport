@@ -7,6 +7,7 @@
   border: 0;
   scrollbar-width: thin;
   scrollbar-color: var(--color-text-muted) transparent;
+  user-select: none;
 }
 
 /* Chrome, Edge, Safari */
@@ -68,6 +69,7 @@ ul {
 .wrapper {
   margin: 0 auto;
   width: calc(100% - 4rem);
+  max-width: 1440px;
 }
 
 .space-for-mobile-state {
