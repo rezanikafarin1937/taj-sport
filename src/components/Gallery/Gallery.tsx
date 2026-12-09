@@ -92,7 +92,7 @@ const Gallery = () => {
 
         <div className={styles.galleryList}>
           {images.map((item) => (
-            <article className={styles.galleryItem} key={item.id}>
+            <Link href="/gallery" className={styles.galleryItem} key={item.id}>
               <div className={styles.imageWrapper}>
                 <img
                   src={item.image}
@@ -107,7 +107,7 @@ const Gallery = () => {
                   <h3>{item.title}</h3>
                 </div>
               </div>
-            </article>
+            </Link>
           ))}
         </div>
       </div>

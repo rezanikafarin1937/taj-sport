@@ -2,8 +2,10 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
+import Products from "@/components/Products/Products";
 import { getProducts } from "@/lib/products";
 import ProductSlider from "./ProductSlider";
+
 import styles from "./bestSellingProducts.module.scss";
 
 const BestSellingProducts = async () => {
@@ -13,10 +15,11 @@ const BestSellingProducts = async () => {
     products = await getProducts();
   } catch (error) {
     console.error("Failed to fetch products:", error);
-    return null;
   }
 
-  if (!products || products.length === 0) return null;
+  if (!products || products.length === 0) {
+    return <Products />;
+  }
 
   return (
     <section
@@ -26,17 +29,15 @@ const BestSellingProducts = async () => {
       <div className={styles.container}>
         <div className={styles.header}>
           <div className={styles.heading}>
-            <span className={styles.eyebrow}>
-              TAJ SPORT COLLECTION
-            </span>
+            <span className={styles.eyebrow}>TAJ SPORT COLLECTION</span>
 
             <h2 id="best-selling-title">
               محصولات <span>پرفروش</span>
             </h2>
 
             <p>
-              با محصولات تاج اسپرت آشنا شوید؛
-              انتخابی برای تجربه بهتر بازی و رقابت.
+              با محصولات تاج اسپرت آشنا شوید؛ انتخابی برای تجربه بهتر بازی و
+              رقابت.
             </p>
           </div>
 
