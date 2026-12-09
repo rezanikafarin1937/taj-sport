@@ -6,7 +6,12 @@ const nextConfig: NextConfig = {
     additionalData: '@use "@/styles/variables" as *;',
   },
 
+  output: "export",
+
+  basePath: "/taj-sport",
+
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -15,6 +20,8 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+
+  trailingSlash: true,
 };
 
 export default nextConfig;

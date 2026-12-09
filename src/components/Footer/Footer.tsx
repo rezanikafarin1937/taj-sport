@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpLeft, MapPin, Phone, Mail, Instagram } from "lucide-react";
+import { ArrowUpLeft, MapPin, Phone, Mail } from "lucide-react";
 import styles from "./footer.module.scss";
 
 const quickLinks = [

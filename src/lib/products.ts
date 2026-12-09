@@ -1,6 +1,4 @@
-
-const API_URL =
-  "https://tajsportss.ir/wp-json/wc/store/v1/products";
+const API_URL = "https://tajsportss.ir/wp-json/wc/store/v1/products";
 
 export type ProductImage = {
   id: number;
@@ -31,6 +29,7 @@ export type ProductPrices = {
 
 export type Product = {
   id: number;
+  sku?: string;
   name: string;
   slug: string;
   permalink: string;
@@ -46,19 +45,12 @@ export type Product = {
 };
 
 async function getProductsPage(page: number) {
-  const response = await fetch(
-    `${API_URL}?per_page=100&page=${page}`,
-    {
-      next: {
-        revalidate: 300,
-      },
-    }
-  );
+  const response = await fetch(`${API_URL}?per_page=100&page=${page}`, {
+    cache: "force-cache",
+  });
 
   if (!response.ok) {
-    throw new Error(
-      `خطا در دریافت محصولات: ${response.status}`
-    );
+    throw new Error(`خطا در دریافت محصولات: ${response.status}`);
   }
 
   const data: unknown = await response.json();
@@ -67,9 +59,7 @@ async function getProductsPage(page: number) {
     throw new Error("ساختار پاسخ API معتبر نیست.");
   }
 
-  const totalPages = Number(
-    response.headers.get("X-WP-TotalPages") || 1
-  );
+  const totalPages = Number(response.headers.get("X-WP-TotalPages") || 1);
 
   return {
     products: data as Product[],
@@ -85,55 +75,18 @@ export async function getProducts(): Promise<Product[]> {
   }
 
   const remainingPages = await Promise.all(
-    Array.from(
-      { length: firstPage.totalPages - 1 },
-      (_, index) => getProductsPage(index + 2)
-    )
+    Array.from({ length: firstPage.totalPages - 1 }, (_, index) =>
+      getProductsPage(index + 2),
+    ),
   );
 
   return [
     ...firstPage.products,
-    ...remainingPages.flatMap(
-      (page) => page.products
-    ),
+    ...remainingPages.flatMap((page) => page.products),
   ];
 }
 
-
-
-// export async function getProductBySlug(
-//   slug: string
-// ): Promise<Product | null> {
-//   const products = await getProducts();
-
-//   return products.find((product) => product.slug === slug) ?? null;
-// }
-
-// export async function getProductBySlug(
-//   slug: string
-// ): Promise<Product | null> {
-//   const products = await getProducts();
-
-//   console.log("Slug received:", slug);
-
-//   console.log(
-//     "Available slugs:",
-//     products.map((product) => product.slug)
-//   );
-
-//   const product = products.find(
-//     (product) => product.slug === slug
-//   );
-
-//   console.log("Found product:", product);
-
-//   return product ?? null;
-// }
-
-
-export async function getProductBySlug(
-  slug: string
-): Promise<Product | null> {
+export async function getProductBySlug(slug: string): Promise<Product | null> {
   const products = await getProducts();
 
   const normalizeSlug = (value: string) => {
@@ -148,8 +101,7 @@ export async function getProductBySlug(
 
   return (
     products.find(
-      (product) =>
-        normalizeSlug(product.slug) === normalizedSlug
+      (product) => normalizeSlug(product.slug) === normalizedSlug,
     ) ?? null
   );
 }

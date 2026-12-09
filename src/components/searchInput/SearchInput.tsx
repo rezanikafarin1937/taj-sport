@@ -1,12 +1,22 @@
+
+import type { ChangeEvent } from "react";
+
 import SearchIcon from "@/icons/searchIcon/SearchIcon";
 import styles from "./input.module.scss";
+
+type InputProps = {
+  onChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  type?: string;
+  placeholder?: string;
+  value: string;
+};
 
 const Input = ({
   onChange,
   type = "search",
   placeholder,
   value,
-}) => {
+}: InputProps) => {
   return (
     <div className={styles.parent}>
       <input

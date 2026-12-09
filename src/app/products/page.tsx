@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import ProductCard from "@/components/ProductCard/ProductCard";
-import { getProducts } from "@/lib/products";
+import { getProducts, type Product } from "@/lib/products";
 import styles from "./products.module.scss";
 
 export const metadata: Metadata = {
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 const ProductsPage = async () => {
-  let products = [];
+  let products: Product[] = [];
   let hasError = false;
 
   try {

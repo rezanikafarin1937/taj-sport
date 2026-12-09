@@ -4,20 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import HorizontalScroll from "./horizontal-scroll/HorizontalScroll";
 import styles from "./zoomimage.module.scss";
 
-// اصلاح مسیر تصاویر برای GitHub Pages
-// const getImagePath = (image) => {
-//   if (!image) return "";
-
-//   // حفظ آدرس تصاویر خارجی
-//   if (/^(https?:)?\/\//i.test(image) || image.startsWith("data:")) {
-//     return image;
-//   }
-
-//   const publicUrl = process.env.PUBLIC_URL || "";
-
-//   return `${publicUrl}/${image.replace(/^\/+/, "")}`;
-// };
-
 const getImagePath = (image) => {
   // پشتیبانی از ساختار تصاویر ووکامرس
   const imagePath =
@@ -38,6 +24,16 @@ const getImagePath = (image) => {
     : `/${imagePath}`;
 };
 
+/**
+ * @typedef {import("@/lib/products").ProductImage} ProductImage
+ */
+
+/**
+ * @param {{
+ *   images?: ProductImage[],
+ *   title?: string
+ * }} props
+ */
 const ZoomImage = ({ images = [], title = "تصویر محصول" }) => {
   const [activeImage, setActiveImage] = useState(0);
   const zoomImage = useRef(null);

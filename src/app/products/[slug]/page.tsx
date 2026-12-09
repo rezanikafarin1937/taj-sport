@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, Check, Tag, Package, ShoppingCart } from "lucide-react";
 
 import ZoomImage from "@/utils/zoom-image/ZoomImage";
-import { getProductBySlug } from "@/lib/products";
+import { getProductBySlug, getProducts } from "@/lib/products";
 
 import styles from "./productDetails.module.scss";
 
@@ -12,8 +12,15 @@ type PageProps = {
     slug: string;
   }>;
 };
+export async function generateStaticParams() {
+  const products = await getProducts();
 
-export const revalidate = 300;
+  return products.map((product) => ({
+    slug: product.slug,
+  }));
+}
+
+// export const revalidate = 300;
 
 const stripHtml = (html: string = "") =>
   html
@@ -46,7 +53,7 @@ const ProductDetails = async ({ params }: PageProps) => {
   }
 
   const removeVideo = (html: string) =>
-  html.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, "");
+    html.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, "");
 
   const prices = product.prices;
   const category = product.categories?.[0]?.name || "تجهیزات ورزشی";
@@ -72,8 +79,8 @@ const ProductDetails = async ({ params }: PageProps) => {
     : 0;
 
   const description = removeVideo(
-  product.description || product.short_description
-);
+    product.description || product.short_description,
+  );
   const plainDescription = stripHtml(description);
 
   const productSchema = {
@@ -112,7 +119,7 @@ const ProductDetails = async ({ params }: PageProps) => {
         <section className={styles.product}>
           <div className={styles.gallery}>
             <div className={styles.parent__image}>
-              <ZoomImage images={product.images} />
+              <ZoomImage images={product.images} title={product.name} />
             </div>
           </div>
 

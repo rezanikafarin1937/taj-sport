@@ -3,14 +3,13 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import Products from "@/components/Products/Products";
-import { getProducts } from "@/lib/products";
+import { getProducts, type Product  } from "@/lib/products";
 import ProductSlider from "./ProductSlider";
 
 import styles from "./bestSellingProducts.module.scss";
 
 const BestSellingProducts = async () => {
-  let products = [];
-
+let products: Product[] = [];
   try {
     products = await getProducts();
   } catch (error) {
