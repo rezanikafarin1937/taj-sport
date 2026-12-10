@@ -4,23 +4,41 @@ import { ArrowLeft } from "lucide-react";
 
 import { getProducts } from "@/lib/products";
 import styles from "./gallery.module.scss";
+import { Product } from '../../lib/products';
 
 const Gallery = async () => {
-  const products = await getProducts();
+  let products = await getProducts();
+  if (products.length > 8){
+    products = products.slice(0,8);
+    console.log("BIg")
+  }
 
+
+  // const images = products.flatMap((product) =>
+  //   (product.images || [])
+  //     .filter((image) => image.src)
+  //     .map((image) => ({
+  //       id: `${product.id}-${image.id}`,
+  //       productId: product.id,
+  //       title: product.name,
+  //       category: product.categories?.[0]?.name || "محصولات ورزشی",
+  //       image: image.src,
+  //       alt: image.alt || `تصویر ${product.name} از تاج اسپرت`,
+  //     })),
+  // );
 
   const images = products.flatMap((product) =>
-    (product.images || [])
-      .filter((image) => image.src)
-      .map((image) => ({
-        id: `${product.id}-${image.id}`,
-        productId: product.id,
-        title: product.name,
-        category: product.categories?.[0]?.name || "محصولات ورزشی",
-        image: image.src,
-        alt: image.alt || `تصویر ${product.name} از تاج اسپرت`,
-      })),
-  );
+  (product.images || [])
+    .filter((image) => image.src)
+    .map((image) => ({
+      id: `${product.id}-${image.id}`,
+      productId: product.id,
+      title: product.name,
+      category: product.categories?.[0]?.name || "محصولات ورزشی",
+      image: image.src,
+      alt: image.alt || `تصویر ${product.name} از تاج اسپرت`,
+    })),
+).slice(0, 8);
 
   return (
     <section className={styles.gallery} aria-labelledby="gallery-title">
@@ -49,11 +67,11 @@ const Gallery = async () => {
         </div>
 
         <div className={styles.galleryList}>
-          {images.map((item) => (
+          {images.map((item,index) => (
             <Link
               href={`/products/${item.productId}/`}
               className={styles.galleryItem}
-              key={item.id}
+              key={index}
               aria-label={`مشاهده جزئیات ${item.title}`}
             >
               <div className={styles.imageWrapper}>
