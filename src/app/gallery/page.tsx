@@ -32,7 +32,7 @@ const GalleryPage = async () => {
     (product.images || [])
       .filter((image) => image.src)
       .map((image) => ({
-        id: image.id,
+        id: product.id,
         slug: product.slug,
         title: product.name,
         category:
