@@ -34,10 +34,12 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
     .replace(/\s+/g, " ")
     .trim();
 
+
+    
   return (
     <article className={styles.card}>
       <Link
-        href={`/products/${product.slug}`}
+        href={`/products/${product.id}`}
         className={styles.cardLink}
         aria-label={`مشاهده جزئیات ${product.name}`}
       >

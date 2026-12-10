@@ -61,6 +61,8 @@ async function getProductsPage(page: number) {
 
   const totalPages = Number(response.headers.get("X-WP-TotalPages") || 1);
 
+  console.log("API PAGE:", page, "TOTAL PAGES:", totalPages, "PRODUCTS:", data.length);
+
   return {
     products: data as Product[],
     totalPages,
