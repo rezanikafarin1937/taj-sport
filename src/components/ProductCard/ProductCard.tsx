@@ -40,7 +40,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
 
   return (
     <article className={styles.card}>
-      <Link href={`/products/${product.slug}`} className={styles.button}>
+      <Link href={`/products/${product.id}`} className={styles.button}>
         <div className={styles.imageWrapper}>
           {image?.src && (
             <img

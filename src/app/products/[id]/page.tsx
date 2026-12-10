@@ -1,22 +1,31 @@
+
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, Check, Tag, Package, ShoppingCart } from "lucide-react";
+import {
+  ArrowLeft,
+  Check,
+  Tag,
+  Package,
+  ShoppingCart,
+} from "lucide-react";
 
 import ZoomImage from "@/utils/zoom-image/ZoomImage";
-import { getProductBySlug, getProducts } from "@/lib/products";
+import { getProductById, getProducts } from "@/lib/products";
 
 import styles from "./productDetails.module.scss";
 
 type PageProps = {
   params: Promise<{
-    slug: string;
+    id: string;
   }>;
 };
+
 export async function generateStaticParams() {
   const products = await getProducts();
 
   return products.map((product) => ({
-    slug: product.slug,
+    id: String(product.id),
   }));
 }
 
@@ -44,22 +53,30 @@ const formatPrice = (price: string, minorUnit: number) => {
 };
 
 const ProductDetails = async ({ params }: PageProps) => {
-  const { slug } = await params;
+  const { id } = await params;
 
-  const product = await getProductBySlug(slug);
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId) || productId <= 0) {
+    notFound();
+  }
+
+  const product = await getProductById(productId);
 
   if (!product) {
     notFound();
   }
 
-  const category = product.categories?.[0]?.name || "تجهیزات ورزشی";
+  const category =
+    product.categories?.[0]?.name || "تجهیزات ورزشی";
 
   const removeVideo = (html: string) =>
     html.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, "");
 
   const prices = product.prices;
 
-  const currency = prices?.currency_suffix || prices?.currency_symbol || "";
+  const currency =
+    prices?.currency_suffix || prices?.currency_symbol || "";
 
   const currentPrice = prices
     ? formatPrice(prices.price, prices.currency_minor_unit)
@@ -70,11 +87,13 @@ const ProductDetails = async ({ params }: PageProps) => {
     : "";
 
   const hasSale =
-    product.on_sale && Number(prices.regular_price) > Number(prices.price);
+    product.on_sale &&
+    Number(prices.regular_price) > Number(prices.price);
 
   const discountPercent = hasSale
     ? Math.round(
-        ((Number(prices.regular_price) - Number(prices.price)) /
+        ((Number(prices.regular_price) -
+          Number(prices.price)) /
           Number(prices.regular_price)) *
           100,
       )
@@ -83,6 +102,7 @@ const ProductDetails = async ({ params }: PageProps) => {
   const description = removeVideo(
     product.description || product.short_description,
   );
+
   const plainDescription = stripHtml(description);
 
   const productSchema = {
@@ -100,7 +120,8 @@ const ProductDetails = async ({ params }: PageProps) => {
     offers: {
       "@type": "Offer",
       url: product.permalink,
-      price: Number(prices.price) / Math.pow(10, prices.currency_minor_unit),
+      price: Number(prices.price) /
+        Math.pow(10, prices.currency_minor_unit),
       priceCurrency: prices.currency_code,
     },
   };
@@ -110,9 +131,9 @@ const ProductDetails = async ({ params }: PageProps) => {
       <div className={styles.container}>
         {/* Breadcrumb */}
         <nav className={styles.breadcrumb} aria-label="مسیر صفحه">
-          <a href="/">خانه</a>
+          <Link href="/">خانه</Link>
           <ArrowLeft size={15} />
-          <a href="/products">محصولات</a>
+          <Link href="/products">محصولات</Link>
           <ArrowLeft size={15} />
           <span>{product.name}</span>
         </nav>
@@ -121,7 +142,10 @@ const ProductDetails = async ({ params }: PageProps) => {
         <section className={styles.product}>
           <div className={styles.gallery}>
             <div className={styles.parent__image}>
-              <ZoomImage images={product.images} title={product.name} />
+              <ZoomImage
+                images={product.images}
+                title={product.name}
+              />
             </div>
           </div>
 
@@ -148,10 +172,12 @@ const ProductDetails = async ({ params }: PageProps) => {
                   <span>
                     {regularPrice} {currency}
                   </span>
+
                   <span className={styles.discount}>
                     {formatPrice(
                       String(
-                        Number(prices.regular_price) - Number(prices.price),
+                        Number(prices.regular_price) -
+                          Number(prices.price),
                       ),
                       prices.currency_minor_unit,
                     )}{" "}
@@ -193,15 +219,18 @@ const ProductDetails = async ({ params }: PageProps) => {
             </div>
 
             {/* Buy Button */}
-            <a href={product.permalink} className={styles.buyButton}>
+            <a
+              href={product.permalink}
+              className={styles.buyButton}
+            >
               <ShoppingCart size={20} />
               خرید این محصول از فروشگاه
               <ArrowLeft size={19} />
             </a>
 
             <p className={styles.buyNote}>
-              برای ثبت سفارش و تکمیل خرید، به فروشگاه رسمی تاج اسپرت هدایت
-              می‌شوید.
+              برای ثبت سفارش و تکمیل خرید، به فروشگاه رسمی تاج اسپرت
+              هدایت می‌شوید.
             </p>
           </div>
         </section>
@@ -224,7 +253,10 @@ const ProductDetails = async ({ params }: PageProps) => {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(productSchema).replace(/</g, "\\u003c"),
+          __html: JSON.stringify(productSchema).replace(
+            /</g,
+            "\\u003c",
+          ),
         }}
       />
     </main>
@@ -234,8 +266,21 @@ const ProductDetails = async ({ params }: PageProps) => {
 export async function generateMetadata({
   params,
 }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  const product = await getProductBySlug(slug);
+  const { id } = await params;
+
+  const productId = Number(id);
+
+  if (!Number.isInteger(productId) || productId <= 0) {
+    return {
+      title: "محصول پیدا نشد | تاج اسپرت",
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  const product = await getProductById(productId);
 
   if (!product) {
     return {
@@ -255,13 +300,15 @@ export async function generateMetadata({
     title: `${product.name} | تاج اسپرت`,
     description,
     alternates: {
-      canonical: `/products/${product.slug}`,
+      canonical: `/products/${product.id}`,
     },
     openGraph: {
       title: `${product.name} | تاج اسپرت`,
       description,
       type: "website",
-      images: product.images?.[0]?.src ? [product.images[0].src] : [],
+      images: product.images?.[0]?.src
+        ? [product.images[0].src]
+        : [],
     },
   };
 }

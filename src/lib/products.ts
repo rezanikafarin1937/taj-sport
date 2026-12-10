@@ -105,3 +105,9 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
     ) ?? null
   );
 }
+
+export async function getProductById(id: number): Promise<Product | null> {
+  const products = await getProducts();
+
+  return products.find((product) => product.id === id) ?? null;
+}
