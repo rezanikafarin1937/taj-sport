@@ -52,20 +52,22 @@ const ProductDetails = async ({ params }: PageProps) => {
     notFound();
   }
 
+  const category = product.categories?.[0]?.name || "تجهیزات ورزشی";
+
   const removeVideo = (html: string) =>
     html.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, "");
 
   const prices = product.prices;
-  const category = product.categories?.[0]?.name || "تجهیزات ورزشی";
 
-  const currency = prices.currency_suffix || prices.currency_symbol;
+  const currency = prices?.currency_suffix || prices?.currency_symbol || "";
 
-  const currentPrice = formatPrice(prices.price, prices.currency_minor_unit);
+  const currentPrice = prices
+    ? formatPrice(prices.price, prices.currency_minor_unit)
+    : "";
 
-  const regularPrice = formatPrice(
-    prices.regular_price,
-    prices.currency_minor_unit,
-  );
+  const regularPrice = prices
+    ? formatPrice(prices.regular_price, prices.currency_minor_unit)
+    : "";
 
   const hasSale =
     product.on_sale && Number(prices.regular_price) > Number(prices.price);
