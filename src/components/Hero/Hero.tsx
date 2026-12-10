@@ -1,6 +1,6 @@
-
 import Link from "next/link";
 import { ArrowLeft, ArrowUpLeft } from "lucide-react";
+import { publicPath } from "@/utils/path";
 import styles from "./hero.module.scss";
 
 const Hero = () => {
@@ -64,9 +64,19 @@ const Hero = () => {
         <div className={styles.visual}>
           <div
             className={styles.image}
+            style={{
+              backgroundImage: `
+                linear-gradient(
+                  0deg,
+                  rgba(16, 36, 62, 0.45),
+                  transparent 55%
+                ),
+                url("${publicPath("/images/hero/hero-banner.webp")}")
+              `,
+            }}
             role="img"
             aria-label="میزهای حرفه‌ای فوتبال‌دستی و تنیس روی میز تاج اسپرت"
-          ></div>
+          />
 
           <div className={styles.imageCaption}>
             <span>TAJ SPORT</span>

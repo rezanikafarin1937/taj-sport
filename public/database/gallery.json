@@ -46,14 +46,14 @@
     "id": 7,
     "title": "فرآیند ساخت تجهیزات",
     "category": "فرآیند تولید",
-    "image": "/images/gallery/production-2.png",
+    "image": "/images/gallery/production-2.webp",
     "alt": "تصویری از مراحل ساخت تجهیزات ورزشی در کارگاه"
   },
   {
     "id": 8,
     "title": "مجموعه تجهیزات تاج اسپرت",
     "category": "محصولات",
-    "image": "/images/gallery/products-2.png",
+    "image": "/images/gallery/products-2.webp",
     "alt": "مجموعه میزهای ورزشی تولید تاج اسپرت"
   }
 ]

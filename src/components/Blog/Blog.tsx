@@ -1,6 +1,7 @@
-import Image from "next/image";
+
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { publicPath } from "@/utils/path";
 import styles from "./blog.module.scss";
 
 const articles = [
@@ -73,7 +74,7 @@ const Blog = () => {
                 aria-label={`مطالعه مقاله ${article.title}`}
               >
                 <img
-                  src={article.image}
+                  src={publicPath(article.image)}
                   alt={article.alt}
                   loading="lazy"
                   decoding="async"

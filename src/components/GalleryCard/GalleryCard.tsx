@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { publicPath } from "@/utils/path";
 import styles from "./galleryCard.module.scss";
 
 type GalleryItem = {
@@ -25,7 +26,7 @@ const GalleryCard = ({ item }: GalleryCardProps) => {
       <figure className={styles.figure}>
         <div className={styles.imageWrapper}>
           <img
-            src={item.image}
+            src={publicPath(item.image)}
             alt={item.alt}
             loading="lazy"
             decoding="async"

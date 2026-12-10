@@ -1,6 +1,7 @@
+
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { publicPath } from "@/utils/path";
 import styles from "./about.module.scss";
 
 export const metadata: Metadata = {
@@ -113,7 +114,7 @@ export default function AboutPage() {
 
             <div className={styles.heroImage}>
               <img
-                src="/images/about/hojjat-baghdadi.webp"
+                src={publicPath("/images/about/hojjat-baghdadi.webp")}
                 alt="حجت بغدادی در معرفی مجموعه تاج اسپرت"
                 loading="lazy"
                 decoding="async"
@@ -181,7 +182,7 @@ export default function AboutPage() {
           <div className={styles.container}>
             <div className={styles.beginningImage}>
               <img
-                src="/images/about/majid-baghdadi.webp"
+                src={publicPath("/images/about/majid-baghdadi.webp")}
                 alt="مجید بغدادی در فضای کارگاه تاج اسپرت"
                 loading="lazy"
                 decoding="async"
@@ -240,10 +241,8 @@ export default function AboutPage() {
                 <article className={styles.founderCard} key={founder.name}>
                   <div className={styles.founderImage}>
                     <img
-                      src={founder.image}
+                      src={publicPath(founder.image)}
                       alt={founder.alt}
-                      //   width={335}
-                      //   height={597}
                     />
                   </div>
 

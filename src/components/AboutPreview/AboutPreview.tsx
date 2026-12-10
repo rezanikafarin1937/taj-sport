@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
+import { publicPath } from "@/utils/path";
 import styles from "./aboutPreview.module.scss";
 
 const features = [
@@ -18,7 +19,7 @@ const AboutPreview = () => {
         <div className={styles.visual}>
           <div className={styles.imageWrapper}>
             <img
-              src="/images/about/factory.webp"
+              src={publicPath("/images/about/factory.webp")}
               alt="محیط کارخانه و فرآیند تولید تجهیزات ورزشی تاج اسپرت"
               loading="lazy"
               decoding="async"

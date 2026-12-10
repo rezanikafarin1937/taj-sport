@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { publicPath } from "@/utils/path";
 import styles from "./gallery.module.scss";
 
 const images = [
@@ -95,7 +96,7 @@ const Gallery = () => {
             <Link href="/gallery" className={styles.galleryItem} key={item.id}>
               <div className={styles.imageWrapper}>
                 <img
-                  src={item.image}
+                  src={publicPath(item.image)}
                   alt={item.alt}
                   loading="lazy"
                   decoding="async"

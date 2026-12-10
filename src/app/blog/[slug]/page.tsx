@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock3, CalendarDays } from "lucide-react";
 import articles from "../../../../public/database/articles.json";
+import { publicPath } from "@/utils/path";
 import styles from "./article.module.scss";
 
 type Article = {
@@ -67,7 +68,7 @@ export async function generateMetadata({
       type: "article",
       images: [
         {
-          url: article.image,
+          url: publicPath(article.image),
           alt: article.alt,
         },
       ],
@@ -124,7 +125,7 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
 
             <div className={styles.coverImage}>
               <img
-                src={article.image}
+                src={publicPath(article.image)}
                 alt={article.alt}
                 loading="lazy"
                 decoding="async"
@@ -200,7 +201,7 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
                   <Link href={`/blog/${item.slug}`}>
                     <div className={styles.relatedImage}>
                       <img
-                        src={item.image}
+                        src={publicPath(item.image)}
                         alt={item.alt}
                         loading="lazy"
                         decoding="async"

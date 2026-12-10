@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Clock3 } from "lucide-react";
+import { publicPath } from "@/utils/path";
 import styles from "./blogCard.module.scss";
 
 type Article = {
@@ -29,7 +29,7 @@ const BlogCard = ({ article, featured = false }: BlogCardProps) => {
       >
         <div className={styles.imageWrapper}>
           <img
-            src={article.image}
+            src={publicPath(article.image)}
             alt={article.alt}
             loading="lazy"
             decoding="async"

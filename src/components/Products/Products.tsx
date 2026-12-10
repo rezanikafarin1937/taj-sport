@@ -1,6 +1,6 @@
-
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import { publicPath } from "@/utils/path";
 import styles from "./products.module.scss";
 
 const products = [
@@ -65,10 +65,9 @@ const Products = () => {
               className={styles.productCard}
               key={product.id}
             >
-
               <div className={styles.productImage}>
                 <img
-                  src={product.image}
+                  src={publicPath(product.image)}
                   alt={product.alt}
                   className={styles.image}
                 />
@@ -96,7 +95,6 @@ const Products = () => {
                   <ArrowLeft size={18} aria-hidden="true" />
                 </Link>
               </div>
-
             </article>
           ))}
         </div>
