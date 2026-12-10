@@ -8,24 +8,6 @@ import { Product } from '../../lib/products';
 
 const Gallery = async () => {
   let products = await getProducts();
-  if (products.length > 8){
-    products = products.slice(0,8);
-    console.log("BIg")
-  }
-
-
-  // const images = products.flatMap((product) =>
-  //   (product.images || [])
-  //     .filter((image) => image.src)
-  //     .map((image) => ({
-  //       id: `${product.id}-${image.id}`,
-  //       productId: product.id,
-  //       title: product.name,
-  //       category: product.categories?.[0]?.name || "محصولات ورزشی",
-  //       image: image.src,
-  //       alt: image.alt || `تصویر ${product.name} از تاج اسپرت`,
-  //     })),
-  // );
 
   const images = products.flatMap((product) =>
   (product.images || [])
