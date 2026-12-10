@@ -19,7 +19,7 @@ type GalleryCardProps = {
 const GalleryCard = ({ item }: GalleryCardProps) => {
   return (
     <Link
-      href={`/products/${item.slug}`}
+      href={`/products/${item.id}`}
       className={styles.card}
       aria-label={`مشاهده جزئیات ${item.title}`}
     >
