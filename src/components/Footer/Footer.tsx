@@ -115,20 +115,18 @@ const Footer = () => {
             اسپرت است.
           </p>
 
-          <div className={styles.credit}>
-            <span>طراحی و توسعه:</span>
+          <a
+            href="https://rezanikafarin1937.github.io/poyapage/"
+            className={styles.credit}
+            rel="noopener noreferrer"
+            aria-label="مشاهده خدمات و نمونه‌کارهای پویا پیج"
+          >
+            <span>طراحی و توسعه</span>
             <strong>رضا نیک‌آفرین</strong>
             <span className={styles.creditDivider}>|</span>
             <span>با همکاری</span>
-            <a
-              href="https://YOUR-POYAPAGE-DOMAIN"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="مشاهده خدمات و نمونه‌کارهای پویا پیج"
-            >
-              پویا پیج
-            </a>
-          </div>
+            <span>پویا پیج</span>
+          </a>
         </div>
       </div>
     </footer>

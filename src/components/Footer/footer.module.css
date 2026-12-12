@@ -111,13 +111,13 @@
   line-height: 1.9;
 }
 
-.footerColumn li a {
+.footerColumn li .dev {
   color: inherit;
   text-decoration: none;
   transition: 0.2s ease;
 }
 
-.footerColumn li a:hover {
+.footerColumn li .dev:hover {
   color: var(--color-secondary);
 }
 
