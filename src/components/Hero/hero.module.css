@@ -30,6 +30,10 @@
   right: -100px;
 }
 
+.container h1 {
+  font-size: 1.5rem !important;
+}
+
 .content {
   flex: 1;
   max-width: 560px;
@@ -223,6 +227,9 @@
     gap: 30px;
     border-radius: 18px;
   }
+  .container h1 {
+    font-size: 1.25rem !important;
+  }
   .content {
     max-width: 100%;
   }
@@ -252,6 +259,15 @@
     margin-top: 28px;
     gap: 22px;
   }
+}
+
+@media (max-width: 768px) and (max-width: 375px) {
+  .features {
+    margin-bottom: 4rem !important;
+  }
+}
+
+@media (max-width: 768px) {
   .features div {
     font-size: 11px;
   }

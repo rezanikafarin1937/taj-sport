@@ -6,18 +6,22 @@ import BlogCard from "@/components/BlogCard/BlogCard";
 import articles from "../../../public/database/articles.json";
 import styles from "./blog.module.scss";
 
+
 export const metadata: Metadata = {
-  title: "مجله ورزشی تاج اسپرت | ورزش، سرگرمی و راهنمای خرید",
+  title: "مجله ورزشی تاج اسپرت | مقالات ورزش و تجهیزات ورزشی",
   description:
-    "در مجله ورزشی تاج اسپرت درباره اهمیت ورزش، سرگرمی‌های گروهی، فوتبال‌دستی، تنیس روی میز، راهنمای خرید و نگهداری تجهیزات ورزشی بخوانید.",
+    "در مجله تاج اسپرت مقالات آموزشی درباره فوتبال‌دستی، تنیس روی میز، ورزش و سرگرمی، راهنمای خرید و نگهداری تجهیزات ورزشی را مطالعه کنید.",
   alternates: {
-    canonical: "/blog",
+    canonical: "/blog/",
   },
   openGraph: {
-    title: "مجله ورزشی تاج اسپرت",
+    title: "مجله ورزشی تاج اسپرت | مقالات و راهنماها",
     description:
-      "مطالب آموزشی و راهنمای انتخاب تجهیزات فوتبال‌دستی و تنیس روی میز.",
+      "مطالب آموزشی و کاربردی درباره ورزش، فوتبال‌دستی، تنیس روی میز و تجهیزات ورزشی.",
+    url: "/blog/",
     type: "website",
+    locale: "fa_IR",
+    siteName: "تاج اسپرت",
   },
 };
 

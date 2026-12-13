@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rezanikafarin1937.github.io/taj-sport/sitemap.xml

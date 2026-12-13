@@ -1,8 +1,9 @@
+
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, Clock3, CalendarDays } from "lucide-react";
+
 import articles from "../../../../public/database/articles.json";
 import { publicPath } from "@/utils/path";
 import styles from "./article.module.scss";
@@ -57,15 +58,20 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${article.title} | مجله تاج اسپرت`,
+    title: `${article.title} | مجله ورزشی تاج اسپرت`,
     description: article.excerpt,
+
     alternates: {
-      canonical: `/blog/${article.slug}`,
+      canonical: `/blog/${article.slug}/`,
     },
+
     openGraph: {
-      title: article.title,
+      title: `${article.title} | تاج اسپرت`,
       description: article.excerpt,
+      url: `/blog/${article.slug}/`,
       type: "article",
+      locale: "fa_IR",
+      siteName: "تاج اسپرت",
       images: [
         {
           url: publicPath(article.image),
@@ -97,7 +103,7 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
           <div className={styles.breadcrumb}>
             <Link href="/">صفحه اصلی</Link>
             <span aria-hidden="true">/</span>
-            <Link href="/blog">مقالات</Link>
+            <Link href="/blog/">مقالات</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{article.category}</span>
           </div>
@@ -127,7 +133,6 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
               <img
                 src={publicPath(article.image)}
                 alt={article.alt}
-                loading="lazy"
                 decoding="async"
                 className={styles.image}
               />
@@ -178,7 +183,7 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
             <div className={styles.articleFooter}>
               <span>مجله ورزشی تاج اسپرت</span>
 
-              <Link href="/products">
+              <Link href="/products/">
                 مشاهده محصولات
                 <ArrowRight size={17} aria-hidden="true" />
               </Link>
@@ -198,7 +203,7 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
             <div className={styles.relatedList}>
               {relatedArticles.map((item) => (
                 <article key={item.id} className={styles.relatedCard}>
-                  <Link href={`/blog/${item.slug}`}>
+                  <Link href={`/blog/${item.slug}/`}>
                     <div className={styles.relatedImage}>
                       <img
                         src={publicPath(item.image)}
@@ -224,14 +229,16 @@ const ArticlePage = async ({ params }: ArticlePageProps) => {
         <div className={styles.container}>
           <div>
             <span>TAJ SPORT</span>
+
             <h2>ورزش و سرگرمی را به لحظه‌های خود اضافه کنید</h2>
+
             <p>
               برای آشنایی با میزهای فوتبال‌دستی و تنیس روی میز تاج اسپرت،
               محصولات ما را مشاهده کنید.
             </p>
           </div>
 
-          <Link href="/contact" className={styles.contactButton}>
+          <Link href="/contact/" className={styles.contactButton}>
             ارتباط با تاج اسپرت
             <ArrowRight size={18} aria-hidden="true" />
           </Link>

@@ -1,10 +1,4 @@
-
-import {
-  Award,
-  ShieldCheck,
-  Settings,
-  Headset,
-} from "lucide-react";
+import { Award, ShieldCheck, Settings, Headset } from "lucide-react";
 
 import styles from "./whyTajSport.module.scss";
 
@@ -46,21 +40,18 @@ const WhyTajSport = () => {
       aria-labelledby="why-taj-sport-title"
     >
       <div className={styles.container}>
-
         {/* Section Heading */}
         <div className={styles.sectionHeader}>
-          <span className={styles.eyebrow}>
-            WHY TAJ SPORT
-          </span>
+          <span className={styles.eyebrow}>WHY TAJ SPORT</span>
 
           <h2 id="why-taj-sport-title">
             چرا <span>تاج اسپرت</span>؟
           </h2>
 
           <p>
-            کیفیت، تخصص و توجه به جزئیات؛
-            اصولی که در مسیر تولید تجهیزات ورزشی تاج اسپرت
-            مورد توجه قرار می‌گیرند.
+            کیفیت، تخصص و توجه به جزئیات؛ اصولی که در مسیر تولید میزهای
+            فوتبال‌دستی، میزهای پینگ‌پنگ و سایر تجهیزات ورزشی تاج اسپرت مورد
+            توجه قرار می‌گیرند.
           </p>
         </div>
 
@@ -70,17 +61,12 @@ const WhyTajSport = () => {
             const Icon = feature.icon;
 
             return (
-              <article
-                className={styles.featureCard}
-                key={feature.id}
-              >
+              <article className={styles.featureCard} key={feature.id}>
                 <div className={styles.featureIcon}>
                   <Icon size={28} strokeWidth={1.8} aria-hidden="true" />
                 </div>
 
-                <span className={styles.featureNumber}>
-                  0{feature.id}
-                </span>
+                <span className={styles.featureNumber}>0{feature.id}</span>
 
                 <h3>{feature.title}</h3>
 
@@ -89,7 +75,6 @@ const WhyTajSport = () => {
             );
           })}
         </div>
-
       </div>
     </section>
   );

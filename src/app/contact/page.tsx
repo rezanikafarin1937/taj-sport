@@ -13,24 +13,28 @@ import {
 } from "lucide-react";
 import styles from "./contact.module.scss";
 
+
 export const metadata: Metadata = {
-  title: "تماس با ما | ارتباط با تاج اسپرت",
+  title: "تماس با تاج اسپرت | آدرس و شماره تماس تولیدی",
   description:
-    "برای خرید و دریافت مشاوره درباره انواع میز فوتبال‌دستی، پینگ‌پنگ، ایرهاکی و بیلیارد با تولیدی تاج اسپرت در اراک تماس بگیرید.",
+    "اطلاعات تماس، آدرس و راه‌های ارتباط با تاج اسپرت در اراک؛ تولیدکننده میز فوتبال‌دستی، میز پینگ‌پنگ، ایرهاکی و بیلیارد. برای دریافت مشاوره و ثبت سفارش با ما تماس بگیرید.",
   alternates: {
-    canonical: "/contact",
+    canonical: "/contact/",
   },
   openGraph: {
     title: "تماس با تاج اسپرت | تولیدکننده تجهیزات ورزشی",
     description:
-      "راه‌های ارتباط با تاج اسپرت؛ تولیدکننده انواع میز فوتبال‌دستی، تنیس روی میز، ایرهاکی و بیلیارد در اراک.",
+      "راه‌های ارتباط، شماره تماس و آدرس تولیدی تاج اسپرت در اراک؛ تولیدکننده انواع میز فوتبال‌دستی، پینگ‌پنگ، ایرهاکی و بیلیارد.",
+    url: "/contact/",
     type: "website",
+    locale: "fa_IR",
+    siteName: "تاج اسپرت",
   },
 };
 
-// آدرس‌های زیر را با لینک‌های واقعی جایگزین کن
-const storeUrl = "https://tajsportss.ir";
-const instagramUrl = "https://instagram.com/your-page";
+
+const storeUrl = "https://rezanikafarin1937.github.io/taj-sport/";
+const instagramUrl = "https://www.instagram.com/DZcqWhVMWNJ/";
 
 const phone = "09186973506";
 const email = "info@tajsportss.ir";

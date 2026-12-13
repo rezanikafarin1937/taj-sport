@@ -4,7 +4,6 @@ import { ArrowLeft } from "lucide-react";
 
 import { getProducts } from "@/lib/products";
 import styles from "./gallery.module.scss";
-import { Product } from '../../lib/products';
 
 const Gallery = async () => {
   let products = await getProducts();
@@ -39,7 +38,7 @@ const Gallery = async () => {
           </div>
 
           <Link
-            href="/gallery"
+            href="/gallery/"
             className={styles.allGallery}
             aria-label="مشاهده تمام تصاویر گالری تاج اسپرت"
           >
@@ -53,7 +52,7 @@ const Gallery = async () => {
             <Link
               href={`/products/${item.productId}/`}
               className={styles.galleryItem}
-              key={index}
+              key={item.id}
               aria-label={`مشاهده جزئیات ${item.title}`}
             >
               <div className={styles.imageWrapper}>

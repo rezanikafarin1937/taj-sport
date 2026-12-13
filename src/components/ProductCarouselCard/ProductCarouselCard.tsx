@@ -34,12 +34,10 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
     .replace(/\s+/g, " ")
     .trim();
 
-
-    
   return (
     <article className={styles.card}>
       <Link
-        href={`/products/${product.id}`}
+        href={`/products/${product.id}/`}
         className={styles.cardLink}
         aria-label={`مشاهده جزئیات ${product.name}`}
       >
@@ -47,8 +45,13 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
           {image?.src ? (
             <img
               src={image.src}
-              alt={image.alt || `تصویر ${product.name} از تاج اسپرت`}
+              alt={
+                image.alt?.trim() ||
+                `تصویر ${product.name} | تاج اسپرت`
+              }
               className={styles.image}
+              loading="lazy"
+              decoding="async"
             />
           ) : (
             <div className={styles.imagePlaceholder}>
@@ -85,3 +88,4 @@ const ProductCarouselCard = ({ product }: ProductCarouselCardProps) => {
 };
 
 export default ProductCarouselCard;
+

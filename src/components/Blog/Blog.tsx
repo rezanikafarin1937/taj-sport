@@ -13,7 +13,7 @@ const articles = [
     category: "فوتبال‌دستی",
     image: "/images/blog/foosball-guide.webp",
     alt: "راهنمای انتخاب میز فوتبال‌دستی مناسب",
-    href: "/blog",
+    href: "/blog/",
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ const articles = [
     category: "تنیس روی میز",
     image: "/images/blog/table-tennis-guide.webp",
     alt: "ویژگی‌های میز تنیس روی میز استاندارد",
-    href: "/blog",
+    href: "/blog/",
   },
   {
     id: 3,
@@ -33,7 +33,7 @@ const articles = [
     category: "فرآیند تولید",
     image: "/images/blog/production-guide.webp",
     alt: "مراحل تولید تجهیزات ورزشی در کارگاه",
-    href: "/blog",
+    href: "/blog/",
   },
 ];
 

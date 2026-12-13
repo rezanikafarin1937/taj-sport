@@ -21,6 +21,8 @@ type PageProps = {
   }>;
 };
 
+const SITE_URL = "https://rezanikafarin1937.github.io/taj-sport";
+
 export async function generateStaticParams() {
   const products = await getProducts();
 
@@ -52,6 +54,9 @@ const formatPrice = (price: string, minorUnit: number) => {
   );
 };
 
+const removeVideo = (html: string) =>
+  html.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, "");
+
 const ProductDetails = async ({ params }: PageProps) => {
   const { id } = await params;
 
@@ -70,9 +75,6 @@ const ProductDetails = async ({ params }: PageProps) => {
   const category =
     product.categories?.[0]?.name || "تجهیزات ورزشی";
 
-  const removeVideo = (html: string) =>
-    html.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, "");
-
   const prices = product.prices;
 
   const currency =
@@ -86,15 +88,24 @@ const ProductDetails = async ({ params }: PageProps) => {
     ? formatPrice(prices.regular_price, prices.currency_minor_unit)
     : "";
 
+  const regularPriceNumber = prices
+    ? Number(prices.regular_price)
+    : 0;
+
+  const currentPriceNumber = prices
+    ? Number(prices.price)
+    : 0;
+
   const hasSale =
-    product.on_sale &&
-    Number(prices.regular_price) > Number(prices.price);
+    Boolean(prices) &&
+    Boolean(product.on_sale) &&
+    regularPriceNumber > currentPriceNumber &&
+    regularPriceNumber > 0;
 
   const discountPercent = hasSale
     ? Math.round(
-        ((Number(prices.regular_price) -
-          Number(prices.price)) /
-          Number(prices.regular_price)) *
+        ((regularPriceNumber - currentPriceNumber) /
+          regularPriceNumber) *
           100,
       )
     : 0;
@@ -105,25 +116,44 @@ const ProductDetails = async ({ params }: PageProps) => {
 
   const plainDescription = stripHtml(description);
 
+  const productUrl = `${SITE_URL}/products/${product.id}/`;
+
+  const productImages =
+    product.images
+      ?.map((image) => image.src)
+      .filter(Boolean) || [];
+
   const productSchema = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: plainDescription,
-    image: product.images?.map((image) => image.src),
-    sku: product.sku || undefined,
+    image: productImages,
+    sku: product.sku || String(product.id),
     category,
+
     brand: {
       "@type": "Brand",
       name: "تاج اسپرت",
     },
-    offers: {
-      "@type": "Offer",
-      url: product.permalink,
-      price: Number(prices.price) /
-        Math.pow(10, prices.currency_minor_unit),
-      priceCurrency: prices.currency_code,
-    },
+
+    url: productUrl,
+
+    ...(prices &&
+    Number.isFinite(currentPriceNumber) &&
+    prices.currency_code
+      ? {
+          offers: {
+            "@type": "Offer",
+            url: product.permalink,
+            price:
+              currentPriceNumber /
+              Math.pow(10, prices.currency_minor_unit),
+            priceCurrency: prices.currency_code,
+            availability: "https://schema.org/InStock",
+          },
+        }
+      : {}),
   };
 
   return (
@@ -133,7 +163,7 @@ const ProductDetails = async ({ params }: PageProps) => {
         <nav className={styles.breadcrumb} aria-label="مسیر صفحه">
           <Link href="/">خانه</Link>
           <ArrowLeft size={15} />
-          <Link href="/products">محصولات</Link>
+          <Link href="/products/">محصولات</Link>
           <ArrowLeft size={15} />
           <span>{product.name}</span>
         </nav>
@@ -176,10 +206,10 @@ const ProductDetails = async ({ params }: PageProps) => {
                   <span className={styles.discount}>
                     {formatPrice(
                       String(
-                        Number(prices.regular_price) -
-                          Number(prices.price),
+                        regularPriceNumber -
+                          currentPriceNumber,
                       ),
-                      prices.currency_minor_unit,
+                      prices!.currency_minor_unit,
                     )}{" "}
                     {currency} تخفیف
                   </span>
@@ -296,18 +326,31 @@ export async function generateMetadata({
     product.short_description || product.description,
   ).slice(0, 160);
 
+  const canonicalUrl = `/products/${product.id}/`;
+
   return {
     title: `${product.name} | تاج اسپرت`,
     description,
+
     alternates: {
-      canonical: `/products/${product.id}`,
+      canonical: canonicalUrl,
     },
+
     openGraph: {
       title: `${product.name} | تاج اسپرت`,
       description,
+      url: canonicalUrl,
       type: "website",
+      locale: "fa_IR",
+      siteName: "تاج اسپرت",
+
       images: product.images?.[0]?.src
-        ? [product.images[0].src]
+        ? [
+            {
+              url: product.images[0].src,
+              alt: product.name,
+            },
+          ]
         : [],
     },
   };

@@ -30,7 +30,7 @@ const ContactCTA = () => {
 
         <div className={styles.action}>
           <Link
-            href="/contact"
+            href="/contact/"
             className={styles.contactButton}
             aria-label="ارتباط با تاج اسپرت و دریافت مشاوره"
           >

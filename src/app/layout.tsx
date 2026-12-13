@@ -1,3 +1,4 @@
+
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 
@@ -11,7 +12,7 @@ import "@fontsource/vazirmatn/700.css";
 import "./globals.scss";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://taj-sport.ir"),
+  metadataBase: new URL("https://rezanikafarin1937.github.io/taj-sport/"),
 
   title: {
     default: "تاج اسپرت | تولیدکننده تجهیزات ورزشی",
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   },
 
   description:
-    "تاج اسپرت، تولیدکننده تخصصی میز فوتبال‌دستی و میز پینگ‌پنگ با کیفیت و استاندارد حرفه‌ای.",
+    "تاج اسپرت تولیدکننده میزهای فوتبال‌دستی، پینگ‌پنگ، ایرهاکی و بیلیارد است. با محصولات و تجهیزات ورزشی تاج اسپرت آشنا شوید.",
 
   applicationName: "تاج اسپرت",
 
@@ -27,12 +28,16 @@ export const metadata: Metadata = {
     "تاج اسپرت",
     "تولید میز فوتبال دستی",
     "تولید میز پینگ پنگ",
+    "تولید میز ایرهاکی",
+    "تولید میز بیلیارد",
     "تجهیزات ورزشی",
   ],
 
   openGraph: {
     title: "تاج اسپرت | تولیدکننده تجهیزات ورزشی",
-    description: "تولید تخصصی میز فوتبال‌دستی و میز پینگ‌پنگ",
+    description:
+      "تولید انواع میز فوتبال‌دستی، پینگ‌پنگ، ایرهاکی و بیلیارد در تاج اسپرت.",
+    siteName: "تاج اسپرت",
     locale: "fa_IR",
     type: "website",
   },

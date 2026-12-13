@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 
@@ -69,7 +68,7 @@ const AboutPreview = () => {
           </ul>
 
           {/* More Link */}
-          <Link href="/about" className={styles.aboutButton}>
+          <Link href="/about/" className={styles.aboutButton}>
             بیشتر درباره تاج اسپرت
             <ArrowLeft size={18} aria-hidden="true" />
           </Link>

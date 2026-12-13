@@ -5,43 +5,31 @@ import styles from "./hero.module.scss";
 
 const Hero = () => {
   return (
-    <section
-      className={styles.hero}
-      aria-labelledby="hero-title"
-    >
+    <section className={styles.hero} aria-labelledby="hero-title">
       <div className={styles.container}>
-
         {/* Content */}
         <div className={styles.content}>
-          <span className={styles.eyebrow}>
-            TAJ SPORT | تجهیزات ورزشی
-          </span>
+          <span className={styles.eyebrow}>TAJ SPORT | تجهیزات ورزشی</span>
 
           <h1 id="hero-title">
-            تجربه‌ای متفاوت
+            تولیدکننده میزهای ورزشی
             <br />
-            از <span>بازی و رقابت</span>
+            <span>فوتبال‌دستی و پینگ پنگ</span>
           </h1>
 
           <p className={styles.description}>
-            تاج اسپرت، تولیدکننده میزهای حرفه‌ای فوتبال‌دستی
-            و تنیس روی میز؛ همراه شما برای ساختن تجربه‌ای
-            بهتر از ورزش و سرگرمی.
+            تاج اسپرت تولیدکننده میزهای فوتبال‌دستی و میز پینگ پنگ با تمرکز بر
+            کیفیت ساخت و استانداردهای حرفه‌ای؛ همراه شما برای تجهیز فضاهای ورزشی
+            و تفریحی.
           </p>
 
           <div className={styles.actions}>
-            <Link
-              href="/products"
-              className={styles.primaryButton}
-            >
+            <Link href="/products" className={styles.primaryButton}>
               مشاهده محصولات
               <ArrowLeft size={18} aria-hidden="true" />
             </Link>
 
-            <Link
-              href="/about"
-              className={styles.secondaryButton}
-            >
+            <Link href="/about" className={styles.secondaryButton}>
               آشنایی با تاج اسپرت
               <ArrowUpLeft size={18} aria-hidden="true" />
             </Link>
@@ -88,7 +76,6 @@ const Hero = () => {
             <small>SPORT</small>
           </div>
         </div>
-
       </div>
     </section>
   );

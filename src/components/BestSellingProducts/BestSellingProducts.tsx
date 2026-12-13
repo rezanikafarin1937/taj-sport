@@ -3,13 +3,14 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
 import Products from "@/components/Products/Products";
-import { getProducts, type Product  } from "@/lib/products";
+import { getProducts, type Product } from "@/lib/products";
 import ProductSlider from "./ProductSlider";
 
 import styles from "./bestSellingProducts.module.scss";
 
 const BestSellingProducts = async () => {
-let products: Product[] = [];
+  let products: Product[] = [];
+
   try {
     products = await getProducts();
   } catch (error) {
@@ -28,19 +29,22 @@ let products: Product[] = [];
       <div className={styles.container}>
         <div className={styles.header}>
           <div className={styles.heading}>
-            <span className={styles.eyebrow}>TAJ SPORT COLLECTION</span>
+            <span className={styles.eyebrow}>
+              TAJ SPORT COLLECTION
+            </span>
 
             <h2 id="best-selling-title">
               محصولات <span>پرفروش</span>
             </h2>
 
             <p>
-              با محصولات تاج اسپرت آشنا شوید؛ انتخابی برای تجربه بهتر بازی و
-              رقابت.
+              با انواع میز فوتبال‌دستی، میز پینگ‌پنگ و دیگر
+              تجهیزات ورزشی تاج اسپرت آشنا شوید؛ محصولاتی
+              برای تجربه بهتر بازی و رقابت.
             </p>
           </div>
 
-          <Link href="/products" className={styles.viewAll}>
+          <Link href="/products/" className={styles.viewAll}>
             مشاهده همه محصولات
             <ArrowLeft size={18} aria-hidden="true" />
           </Link>
@@ -55,3 +59,4 @@ let products: Product[] = [];
 };
 
 export default BestSellingProducts;
+

@@ -1,11 +1,10 @@
-
 import type { Metadata } from "next";
 import Link from "next/link";
 import { publicPath } from "@/utils/path";
 import styles from "./about.module.scss";
 
 export const metadata: Metadata = {
-  title: "درباره تاج اسپرت | داستان تلاش و کیفیت",
+  title: "درباره تاج اسپرت | تولیدکننده تجهیزات ورزشی",
   description:
     "با داستان شکل‌گیری تاج اسپرت و مسیر تلاش دو برادر، حجت بغدادی و مجید بغدادی آشنا شوید؛ تولیدکننده میز فوتبال‌دستی، پینگ‌پنگ، ایرهاکی و بیلیارد با تمرکز بر کیفیت.",
   keywords: [
@@ -23,6 +22,8 @@ export const metadata: Metadata = {
       "روایت تلاش، پشتکار و کیفیت؛ داستان شکل‌گیری و رشد مجموعه تولیدی تاج اسپرت.",
     type: "website",
     locale: "fa_IR",
+    url: "/about/",
+    siteName: "تاج اسپرت",
   },
 };
 
@@ -40,8 +41,9 @@ const founders = [
     role: "بنیان‌گذار تاج اسپرت",
     image: "/images/about/majid-baghdadi.webp",
     alt: "مجید بغدادی، از بنیان‌گذاران مجموعه تولیدی تاج اسپرت",
+
     description:
-      "مجید بغدادی در کنار برادرش، از نخستین روزهای فعالیت تا توسعه کارگاه، در مسیر تولید و گسترش محصولات تاج اسپرت همراه بوده است.",
+      "با داستان تاج اسپرت، تولیدکننده تجهیزات ورزشی در اراک، آشنا شوید؛ مجموعه‌ای با مدیریت حجت و مجید بغدادی، فعال در تولید میز فوتبال‌دستی، پینگ‌پنگ، ایرهاکی و بیلیارد و صادرات به کشورهای همسایه.",
   },
 ];
 
@@ -240,10 +242,7 @@ export default function AboutPage() {
               {founders.map((founder) => (
                 <article className={styles.founderCard} key={founder.name}>
                   <div className={styles.founderImage}>
-                    <img
-                      src={publicPath(founder.image)}
-                      alt={founder.alt}
-                    />
+                    <img src={publicPath(founder.image)} alt={founder.alt} />
                   </div>
 
                   <div className={styles.founderInfo}>

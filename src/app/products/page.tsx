@@ -6,20 +6,27 @@ import ProductCard from "@/components/ProductCard/ProductCard";
 import { getProducts, type Product } from "@/lib/products";
 import styles from "./products.module.scss";
 
+
 export const metadata: Metadata = {
-  title: "محصولات تاج اسپرت | میز فوتبال‌دستی و تنیس روی میز",
+  title: "خرید میز فوتبال‌دستی و میز پینگ‌پنگ | محصولات تاج اسپرت",
   description:
-    "مشاهده محصولات تاج اسپرت؛ تولیدکننده میزهای فوتبال‌دستی و تنیس روی میز برای فضاهای ورزشی و تفریحی. برای دریافت اطلاعات محصولات با ما در ارتباط باشید.",
+    "معرفی انواع میز فوتبال‌دستی و میز پینگ‌پنگ تاج اسپرت؛ مشخصات محصولات را بررسی کنید و برای خرید به فروشگاه رسمی تاج اسپرت مراجعه کنید.",
+
   alternates: {
-    canonical: "/products",
+    canonical: "/products/",
   },
+
   openGraph: {
-    title: "محصولات تاج اسپرت",
+    title: "خرید میز فوتبال‌دستی و پینگ‌پنگ | تاج اسپرت",
     description:
-      "انواع میزهای فوتبال‌دستی و تنیس روی میز تاج اسپرت را مشاهده کنید.",
+      "مشاهده محصولات تاج اسپرت، بررسی انواع میز فوتبال‌دستی و میز پینگ‌پنگ و مراجعه به فروشگاه رسمی برای ثبت سفارش.",
+    url: "/products/",
     type: "website",
+    locale: "fa_IR",
+    siteName: "تاج اسپرت",
   },
 };
+
 
 const ProductsPage = async () => {
   let products: Product[] = [];
