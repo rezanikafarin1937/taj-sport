@@ -1,4 +1,3 @@
-
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 
@@ -17,6 +16,10 @@ export const metadata: Metadata = {
   title: {
     default: "تاج اسپرت | تولیدکننده تجهیزات ورزشی",
     template: "%s | تاج اسپرت",
+  },
+
+  verification: {
+    google: "3Wo2OvzFow9ib7zjKqyDDJUDk579tbf4wvMUnEf9-D0",
   },
 
   description:
